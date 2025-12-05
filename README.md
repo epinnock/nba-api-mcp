@@ -99,6 +99,97 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
 }
 ```
 
+### For Jan
+
+[Jan](https://jan.ai) is an open-source ChatGPT alternative that supports MCP servers.
+
+#### 1. Install Jan
+
+Download and install Jan from [https://jan.ai/download](https://jan.ai/download)
+
+#### 2. Install the MCP Server
+
+```bash
+# Clone and install the NBA API MCP server
+git clone https://github.com/epinnock/nba-api-mcp.git
+cd nba-api-mcp
+pip install -e .
+```
+
+#### 3. Configure MCP in Jan
+
+1. Open Jan and go to **Settings** (gear icon)
+2. Navigate to **Extensions** → **Model Context Protocol**
+3. Enable MCP support
+4. Click **Add Server** and configure:
+
+```json
+{
+  "nba-api": {
+    "command": "python3",
+    "args": ["-m", "nba_api_mcp.server"],
+    "env": {}
+  }
+}
+```
+
+Or edit the MCP configuration file directly:
+
+- **macOS/Linux**: `~/.jan/mcp.json`
+- **Windows**: `%APPDATA%\jan\mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "nba-api": {
+      "command": "python3",
+      "args": ["-m", "nba_api_mcp.server"],
+      "env": {}
+    }
+  }
+}
+```
+
+#### 4. Restart Jan
+
+Restart Jan for the MCP server to be loaded. You should see the NBA API tools available in your conversations.
+
+#### 5. Using with Jan
+
+Once configured, you can ask Jan questions like:
+
+- "What are tonight's NBA games?"
+- "Show me LeBron James' career stats"
+- "Get the current NBA standings"
+- "Compare Steph Curry and Kevin Durant"
+- "What's the Lakers roster this season?"
+
+Jan will automatically use the NBA API MCP tools to fetch real-time data.
+
+#### Troubleshooting Jan Setup
+
+If the MCP server doesn't connect:
+
+1. **Check Python Path**: Ensure `python3` is in your PATH, or use the full path:
+   ```json
+   {
+     "command": "/usr/bin/python3",
+     "args": ["-m", "nba_api_mcp.server"]
+   }
+   ```
+
+2. **Check Installation**: Verify the package is installed:
+   ```bash
+   python3 -c "import nba_api_mcp; print('OK')"
+   ```
+
+3. **View Logs**: Check Jan's developer console (Cmd+Option+I / Ctrl+Shift+I) for errors
+
+4. **Manual Test**: Test the server directly:
+   ```bash
+   python3 -m nba_api_mcp.server
+   ```
+
 ## Usage Examples
 
 Once configured, you can use the NBA API tools through your MCP client:
